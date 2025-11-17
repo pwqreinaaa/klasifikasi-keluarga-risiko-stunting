@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Klasifikasi Risiko Stunting</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/favicon.ico">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="menu-icon" id="menuIcon" onclick="showRiwayat()">&#9776;</div>
+
+  <div class="header-section">
+    <h2>KLASIFIKASI KELUARGA RISIKO STUNTING</h2>
+    <p>Selamat datang pada website aplikasi klasifikasi risiko stunting. Sistem ini berguna untuk membantu dalam mengidentifikasi risiko stunting berdasarkan karakteristik keluarga.</p>
+  </div>
+
+  <!-- FORM IDENTITAS -->
+  <div id="form-identitas">
+    <form id="identitasForm">
+      <p><strong>Lengkapi data berikut untuk mengetahui risiko stunting</strong></p>
+      <div class="form-group">
+        <label for="kode_keluarga">Kode Keluarga</label>
+        <input type="text" id="kode_keluarga" required />
+      </div>
+      <div class="form-group">
+        <label for="nama_kepala_keluarga">Nama Kepala Keluarga</label>
+        <input type="text" id="nama_kepala_keluarga" required />
+      </div>
+      <div class="form-group">
+        <label for="nama_istri">Nama Istri</label>
+        <input type="text" id="nama_istri" />
+      </div>
+      <button type="submit">LANJUT</button>
+    </form>
+  </div>
+
+  <!-- FORM PERTANYAAN -->
+  <div class="container hidden" id="form-pertanyaan">
+    <form id="klasifikasiForm">
+      <div class="form-section">
+        <div class="intro-text">Silakan pilih jawaban yang sesuai!</div>
+
+        <h4>A. SASARAN</h4>
+        <label>1. Punya Anak<br>Apakah dalam keluarga terdapat anak berusia 0–23 bulan?</label>
+        <div class="option"><input type="radio" name="anak0_23" value="V" required /> YA <input type="radio" name="anak0_23" value="X" /> TIDAK</div>
+
+        <label><br>Apakah dalam keluarga terdapat anak berusia 24–59 bulan?</label>
+        <div class="option"><input type="radio" name="anak24_59" value="V" required /> YA <input type="radio" name="anak24_59" value="X" /> TIDAK</div>
+
+        <label>2. PUS (Pasangan Usia Subur)<br>Apakah dalam keluarga terdapat pasangan usia subur (usia 15–49 tahun)?</label>
+        <div class="option"><input type="radio" name="pus" value="V" required /> YA <input type="radio" name="pus" value="X" /> TIDAK</div>
+
+        <label>3. PUS HAMIL<br>Apakah pasangan usia subur dalam keluarga sedang hamil?</label>
+        <div class="option"><input type="radio" name="hamil" value="V" required /> YA <input type="radio" name="hamil" value="X" /> TIDAK</div>
+
+        <h4>B. PENAMPISAN</h4>
+        <label>1. Fasilitas Lingkungan Tidak Sehat</label>
+        <label>a. Keluarga tidak mempunyai sumber air minum utama<br>
+        Apakah keluarga tidak memiliki akses ke air minum utama yang layak?<br>
+        (Misal: PDAM, sumur bor terlindungi, air kemasan galon resmi)</label>
+        <div class="option"><input type="radio" name="air" value="V" required /> YA <input type="radio" name="air" value="X" /> TIDAK</div>
+
+        <label>b. Keluarga tidak mempunyai jamban yang layak<br>
+        Apakah keluarga tidak memiliki jamban/toilet yang memenuhi standar kesehatan?<br>
+        (Misal: jamban tertutup dengan pembuangan aman ke septic tank atau saluran)</label>
+        <div class="option"><input type="radio" name="jamban" value="V" required /> YA <input type="radio" name="jamban" value="X" /> TIDAK</div>
+
+        <label>2. PUS</label>
+        <label>a. Terlalu muda (umur istri &lt;20 tahun)<br>
+        Apakah istri dalam pasangan usia subur berusia di bawah 20 tahun?</label>
+        <div class="option"><input type="radio" name="umur_muda" value="V" required /> YA <input type="radio" name="umur_muda" value="X" /> TIDAK</div>
+
+        <label>b. Terlalu tua (umur istri 35 sd 40 tahun)<br>
+        Apakah istri dalam pasangan usia subur berusia antara 35–40 tahun?</label>
+        <div class="option"><input type="radio" name="umur_tua" value="V" required /> YA <input type="radio" name="umur_tua" value="X" /> TIDAK</div>
+
+        <label>c. Anak terlalu dekat (&lt;2 tahun)<br>
+        Apakah jarak kelahiran antar anak dalam keluarga kurang dari 2 tahun?</label>
+        <div class="option"><input type="radio" name="anak_dekat" value="V" required /> YA <input type="radio" name="anak_dekat" value="X" /> TIDAK</div>
+
+        <label>d. Anak terlalu banyak (&gt;3 anak)<br>
+        Apakah pasangan usia subur memiliki 3 anak atau lebih?</label>
+        <div class="option"><input type="radio" name="anak_banyak" value="V" required /> YA <input type="radio" name="anak_banyak" value="X" /> TIDAK</div>
+
+        <label>3. BUKAN PESERTA KB MODERN<br>
+        Apakah keluarga belum mengikuti program KB (Keluarga Berencana) modern?<br>
+        (Misal: pil, suntik, IUD, implant, dll.)</label>
+        <div class="option"><input type="radio" name="kb" value="V" required /> YA <input type="radio" name="kb" value="X" /> TIDAK</div>
+
+        <h4>C. JENIS PENDAMPINGAN</h4>
+        <select name="pendampingan" required>
+          <option value="">-- Pilih --</option>
+          <option value="1">1. Ya, fasilitas rujukan</option>
+          <option value="2">2. Ya, fasilitas bansos</option>
+          <option value="3">3. Ya, fasilitas KIE</option>
+          <option value="4">4. Ya, surveilans melalui elsimil</option>
+          <option value="5">5. Ya, surveilans melalui EPPGBM</option>
+          <option value="6">6. Ya, Bapak Asuh Anak Stunting (BAAS)</option>
+          <option value="7">7. Ya, fasilitasi Pemberian Makanan Tambahan (PMT)</option>
+          <option value="8">8. Tidak ada</option>
+        </select>
+      </div>
+      <button type="submit">LIHAT HASIL KLASIFIKASI</button>
+    </form>
+
+    <div id="hasilKlasifikasi" class="hasil-box hidden">
+      <p><strong>Kode Keluarga:</strong> <span id="kodeOut"></span></p>
+      <p><strong>Nama Kepala:</strong> <span id="kepalaOut"></span></p>
+      <p><strong>Nama Istri:</strong> <span id="istriOut"></span></p>
+      <p><strong>Hasil:</strong> <span id="statusRisiko"></span></p>
+      <button onclick="kembaliKeForm()">KEMBALI</button>
+      <!-- <button id="simpanRiwayat">SIMPAN KE RIWAYAT</button>
+      <button onclick="showRiwayat()">LIHAT RIWAYAT</button> -->
+
+    </div>
+  </div>
+
+  <!-- RIWAYAT -->
+  <div class="container hidden" id="riwayat">
+    <h2>Riwayat Klasifikasi</h2>
+    <input type="text" id="searchBox" onkeyup="searchRiwayat()" placeholder="Cari..."/>
+    <table border="1" width="100%">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Kode</th>
+          <th>Nama Kepala</th>
+          <th>Nama Istri</th>
+          <th>Hasil</th>
+        </tr>
+      </thead>
+      <tbody id="tabelRiwayat"></tbody>
+    </table>
+    <button onclick="kembaliKeForm()">KEMBALI</button>
+  </div>
+</body>
+</html>
